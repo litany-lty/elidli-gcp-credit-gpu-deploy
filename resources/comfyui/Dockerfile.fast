@@ -1,0 +1,9 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+
+COPY models_stage/*.safetensors /opt/ComfyUI/models/checkpoints/
+COPY preset_workflows/*.json /opt/preset_workflows/
+COPY entrypoint.sh /opt/entrypoint.sh
+RUN chmod +x /opt/entrypoint.sh
+
+ENTRYPOINT ["/opt/entrypoint.sh"]
